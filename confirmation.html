@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de Commande - Bijouterie Nelly</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>💎 Bijouterie Nelly</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="produits.html">Catalogue</a>
+                <a href="panier.html">Panier <span id="panier-count">0</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Confirmation -->
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="confirmation-card">
+                <div class="confirmation-header">
+                    <div class="confirmation-icon">✅</div>
+                    <h1>Commande Confirmée !</h1>
+                    <p class="confirmation-subtitle">Merci pour votre achat chez Bijouterie Nelly</p>
+                </div>
+
+                <div class="confirmation-details">
+                    <div class="detail-group">
+                        <h3>📦 Détails de la commande</h3>
+                        <div class="detail-item">
+                            <span>Numéro de commande:</span>
+                            <strong id="numero-commande">CMD-001</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Date de commande:</span>
+                            <span id="date-commande"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Statut:</span>
+                            <span class="statut confirmee">Confirmée</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Total payé:</span>
+                            <strong id="total-paye">0 €</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <h3>🚚 Livraison</h3>
+                        <div class="detail-item">
+                            <span>Adresse:</span>
+                            <span id="adresse-livraison"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Délai estimé:</span>
+                            <span id="delai-estime">2-3 jours ouvrables</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <h3>💳 Paiement</h3>
+                        <div class="detail-item">
+                            <span>Méthode:</span>
+                            <span id="methode-paiement">Orange Money</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Numéro:</span>
+                            <span id="numero-paiement"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confirmation-actions">
+                    <a href="produits.html" class="btn btn-primary">Continuer mes achats</a>
+                    <a href="index.html" class="btn btn-secondary">Retour à l'accueil</a>
+                </div>
+
+                <div class="confirmation-help">
+                    <p>📞 Une question ? Contactez-nous au <strong>+237 6 XX XX XX XX</strong></p>
+                    <p>📧 Ou par email: <strong>contact@bijouterie-nelly.com</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Bijouterie Nelly. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/confirmation.js"></script>
+</body>
+</html>

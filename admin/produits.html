@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Produits - Administration</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Header Admin -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-brand">
+                <h1>💎 Admin - Bijouterie Nelly</h1>
+            </div>
+            <nav class="admin-nav">
+                <a href="dashboard.html">📊 Tableau de bord</a>
+                <a href="produits.html" class="active">📦 Produits</a>
+                <a href="commandes.html">🛒 Commandes</a>
+                <a href="#" id="logout-btn">🚪 Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Gestion des produits -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header-actions">
+                <h1>Gestion des Produits</h1>
+                <button class="btn btn-primary" onclick="ouvrirModalProduit()">
+                    + Ajouter un produit
+                </button>
+            </div>
+
+            <!-- Filtres -->
+            <div class="admin-filters">
+                <input type="text" id="search-produits" placeholder="Rechercher un produit..." onkeyup="filtrerProduits()">
+                <select id="filter-categorie" onchange="filtrerProduits()">
+                    <option value="">Toutes les catégories</option>
+                </select>
+                <select id="filter-stock" onchange="filtrerProduits()">
+                    <option value="">Tous les stocks</option>
+                    <option value="faible">Stock faible</option>
+                    <option value="rupture">Rupture de stock</option>
+                </select>
+            </div>
+
+            <!-- Liste des produits -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Nom</th>
+                            <th>Catégorie</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="produits-table-body">
+                        <tr>
+                            <td colspan="7" class="no-data">Chargement des produits...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+<!-- Modal d'ajout/modification de produit -->
+<div id="modal-produit" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); overflow: auto;">
+    <div class="modal-content" style="background-color: #fefefe; margin: 2% auto; padding: 25px; border: 1px solid #888; width: 90%; max-width: 700px; max-height: 90vh; border-radius: 8px; position: relative; overflow-y: auto;">
+        <span class="close-modal" style="position: absolute; right: 15px; top: 10px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; z-index: 1001;" onclick="fermerModalProduit()">&times;</span>
+        
+        <h2 id="modal-produit-titre" style="margin-bottom: 25px; padding-right: 30px;">Ajouter un produit</h2>
+        
+        <form id="form-produit" style="display: flex; flex-direction: column; gap: 20px;">
+            <input type="hidden" id="produit-id">
+            
+            <!-- Ligne 1: Nom et Catégorie -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Nom du produit *</label>
+                    <input type="text" id="produit-nom" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Catégorie *</label>
+                    <select id="produit-categorie" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        <option value="">Choisir une catégorie</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Description</label>
+                <textarea id="produit-description" rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; resize: vertical;"></textarea>
+            </div>
+
+            <!-- Ligne 2: Prix -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Prix (€) *</label>
+                    <input type="number" id="produit-prix" step="0.01" min="0" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Prix promotionnel (€)</label>
+                    <input type="number" id="produit-prix-promo" step="0.01" min="0" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                </div>
+            </div>
+
+            <!-- Ligne 3: Stock et Image -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Quantité en stock *</label>
+                    <input type="number" id="produit-stock" min="0" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">Image du produit</label>
+                    <input type="file" id="produit-image-file" accept="image/*" style="width: 100%; padding: 8px; font-size: 14px;">
+                    <input type="hidden" id="produit-image-url">
+                </div>
+            </div>
+
+            <!-- Aperçu image -->
+            <div id="image-preview" style="display: none; text-align: center; margin: 15px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <img id="preview-img" style="max-width: 250px; max-height: 250px; border-radius: 8px; margin-bottom: 10px;">
+                <div>
+                    <button type="button" onclick="adminProduits.removeImage()" style="padding: 8px 15px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">✖ Supprimer l'image</button>
+                </div>
+            </div>
+
+            <!-- Checkboxes -->
+            <div style="margin: 15px 0;">
+                <label style="display: flex; align-items: center; margin-bottom: 12px; font-size: 14px;">
+                    <input type="checkbox" id="produit-en-avant" style="margin-right: 10px; transform: scale(1.2);">
+                    <strong>Mettre en avant sur la page d'accueil</strong>
+                </label>
+                <label style="display: flex; align-items: center; font-size: 14px;">
+                    <input type="checkbox" id="produit-actif" checked style="margin-right: 10px; transform: scale(1.2);">
+                    <strong>Produit actif (visible dans le catalogue)</strong>
+                </label>
+            </div>
+
+            <!-- Boutons -->
+            <div style="display: flex; gap: 15px; justify-content: flex-end; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                <button type="button" onclick="fermerModalProduit()" style="padding: 12px 25px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold;">Annuler</button>
+                <button type="submit" style="padding: 12px 25px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold;">Enregistrer le produit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    
+
+   <script>
+</script>
+
+
+
+    <script src="../js/admin-produits.js"></script>
+</body>
+</html>

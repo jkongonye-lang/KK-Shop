@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Commandes - Administration</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Header Admin -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-brand">
+                <h1>💎 Admin - Bijouterie Nelly</h1>
+            </div>
+            <nav class="admin-nav">
+                <a href="dashboard.html">📊 Tableau de bord</a>
+                <a href="produits.html">📦 Produits</a>
+                <a href="commandes.html" class="active">🛒 Commandes</a>
+                <a href="#" id="logout-btn">🚪 Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Gestion des commandes -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header-actions">
+                <h1>Gestion des Commandes</h1>
+            </div>
+
+            <!-- Filtres -->
+            <div class="admin-filters">
+                <select id="filter-statut" onchange="filtrerCommandes()">
+                    <option value="">Tous les statuts</option>
+                    <option value="en_attente">En attente</option>
+                    <option value="confirmee">Confirmée</option>
+                    <option value="preparation">En préparation</option>
+                    <option value="expediee">Expédiée</option>
+                    <option value="livree">Livrée</option>
+                    <option value="annulee">Annulée</option>
+                </select>
+                <input type="date" id="filter-date-debut" onchange="filtrerCommandes()">
+                <input type="date" id="filter-date-fin" onchange="filtrerCommandes()">
+                <input type="text" id="search-commandes" placeholder="Rechercher..." onkeyup="filtrerCommandes()">
+            </div>
+
+            <!-- Liste des commandes -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>N° Commande</th>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Paiement</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="commandes-table-body">
+                        <!-- Commandes chargées dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination-commandes" class="pagination"></div>
+        </div>
+    </section>
+
+    <!-- Modal détail commande -->
+    <div id="modal-commande" class="modal">
+        <div class="modal-content large">
+            <span class="close-modal">&times;</span>
+            <h2>Détails de la commande <span id="modal-commande-numero"></span></h2>
+            
+            <div class="commande-details">
+                <div class="detail-section">
+                    <h3>📋 Informations commande</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Date:</strong>
+                            <span id="detail-date"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Statut:</strong>
+                            <span id="detail-statut"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Total:</strong>
+                            <span id="detail-total"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>👤 Informations client</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Nom:</strong>
+                            <span id="detail-client-nom"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Téléphone:</strong>
+                            <span id="detail-client-telephone"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Adresse:</strong>
+                            <span id="detail-client-adresse"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📦 Articles commandés</h3>
+                    <div id="detail-articles">
+                        <!-- Articles chargés dynamiquement -->
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔄 Changer le statut</h3>
+                    <div class="form-row">
+                        <select id="nouveau-statut">
+                            <option value="en_attente">En attente</option>
+                            <option value="confirmee">Confirmée</option>
+                            <option value="preparation">En préparation</option>
+                            <option value="expediee">Expédiée</option>
+                            <option value="livree">Livrée</option>
+                            <option value="annulee">Annulée</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="changerStatutCommande()">
+                            Mettre à jour
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin-commandes.js"></script>
+</body>
+</html>

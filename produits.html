@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - Bijouterie Nelly</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>💎 Bijouterie Nelly</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="produits.html" class="active">Catalogue</a>
+                <a href="panier.html">Panier <span id="panier-count">0</span></a>
+                <a href="admin/login.html">Administration</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Filtres et Recherche -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-header">
+                <h1>Notre Catalogue de Bijoux</h1>
+                <p>Découvrez notre collection exclusive</p>
+            </div>
+            
+            <div class="filters-grid">
+                <!-- Recherche -->
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Rechercher un bijou...">
+                    <button onclick="rechercherProduits()">🔍</button>
+                </div>
+
+                <!-- Filtres -->
+                <div class="filters">
+                    <select id="categorie-filter" onchange="filtrerProduits()">
+                        <option value="">Toutes les catégories</option>
+                    </select>
+                    
+                    <select id="prix-filter" onchange="filtrerProduits()">
+                        <option value="">Tous les prix</option>
+                        <option value="0-50">Moins de 50€</option>
+                        <option value="50-100">50€ - 100€</option>
+                        <option value="100-200">100€ - 200€</option>
+                        <option value="200-500">200€ - 500€</option>
+                        <option value="500+">Plus de 500€</option>
+                    </select>
+
+                    <select id="tri-filter" onchange="filtrerProduits()">
+                        <option value="date_desc">Plus récents</option>
+                        <option value="prix_asc">Prix croissant</option>
+                        <option value="prix_desc">Prix décroissant</option>
+                        <option value="nom_asc">Nom A-Z</option>
+                    </select>
+
+                    <button onclick="reinitialiserFiltres()" class="btn btn-secondary">Réinitialiser</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Résultats -->
+    <section class="catalogue-section">
+        <div class="container">
+            <div class="catalogue-header">
+                <div id="results-info" class="results-info">
+                    Chargement des produits...
+                </div>
+                <div class="view-options">
+                    <button id="view-grid" class="view-btn active" onclick="changerVue('grid')">◼◼</button>
+                    <button id="view-list" class="view-btn" onclick="changerVue('list')">☰</button>
+                </div>
+            </div>
+
+            <!-- Produits -->
+            <div id="catalogue-container" class="products-grid">
+                <!-- Produits chargés par JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination">
+                <!-- Pagination générée par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Bijouterie Nelly. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Modal produit -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-product-details">
+                <!-- Détails du produit chargés dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/catalogue.js"></script>
+</body>
+</html>

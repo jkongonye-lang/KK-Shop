@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Administration</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Header Admin -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-brand">
+                <h1>💎 Admin - Bijouterie Nelly</h1>
+            </div>
+            <nav class="admin-nav">
+                <a href="/dashboard.html" class="active">📊 Tableau de bord</a>
+                <a href="produits.html">📦 Produits</a>
+                <a href="commandes.html">🛒 Commandes</a>
+                <a href="#" id="logout-btn">🚪 Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Tableau de bord -->
+    <section class="admin-section">
+        <div class="container">
+            <h1>Tableau de Bord</h1>
+            
+            <!-- Cartes de statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Chiffre d'affaires</h3>
+                        <p class="stat-number" id="ca-total">0 €</p>
+                        <p class="stat-period">Ce mois</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-info">
+                        <h3>Commandes</h3>
+                        <p class="stat-number" id="commandes-total">0</p>
+                        <p class="stat-period">En attente</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Produits</h3>
+                        <p class="stat-number" id="produits-total">0</p>
+                        <p class="stat-period">En stock</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h3>Stock faible</h3>
+                        <p class="stat-number" id="stock-faible">0</p>
+                        <p class="stat-period">À réapprovisionner</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dernières commandes -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h2>📋 Dernières commandes</h2>
+                    <div id="dernieres-commandes">
+                        <!-- Commandes chargées dynamiquement -->
+                    </div>
+                    <a href="commandes.html" class="btn-link">Voir toutes les commandes →</a>
+                </div>
+
+                <div class="dashboard-card">
+                    <h2>📈 Produits populaires</h2>
+                    <div id="produits-populaires">
+                        <!-- Produits chargés dynamiquement -->
+                    </div>
+                    <a href="produits.html" class="btn-link">Gérer les produits →</a>
+                </div>
+            </div>
+
+            <!-- Alertes -->
+            <div class="dashboard-card">
+                <h2>🚨 Alertes importantes</h2>
+                <div id="alertes-container">
+                    <!-- Alertes chargées dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>
